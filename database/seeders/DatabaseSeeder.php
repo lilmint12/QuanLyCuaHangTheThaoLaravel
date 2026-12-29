@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(['email' => 'manager@shop.local'],
+            ['name' => 'Quản lý', 'password' => '12345678', 'role' => 'manager']);
+        User::firstOrCreate(['email' => 'staff@shop.local'],
+            ['name' => 'Nhân viên', 'password' => '12345678', 'role' => 'staff']);
+        Category::firstOrCreate(['name' => 'Giày']);
+        Brand::firstOrCreate(['name' => 'Nike']);
     }
 }
