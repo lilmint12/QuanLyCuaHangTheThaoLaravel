@@ -10,24 +10,38 @@ class AuthController extends Controller
     public function showLogin() { 
         return view('login'); 
     }
-
-    public function attemp(Request $request)
+   public function login(Request $request)
     {
         $logInfo = $request->validate([
             'email' => 'required',
             'password' => 'required',
         ]);
-        if(Auth::attempt($logInfo) && Auth::user()->is_active==true)// auth kiem tra thong tin co ton tai trong usser ko
-        {
-            $request->session()->regenerate();// lam moi session phien dang nhap o tren server tranh bi tan cong
-            $role =Auth::user()->role;
-            if($role== 'manager')
-                return redirect()->route('manager');
-            if($role=='staff')
-                return redirect()->route('staff');
+
+        if (Auth::attempt($logInfo)) {
+
+            if (!Auth::user()->is_active) {
+                Auth::logout();
+
+                return back()->withErrors([
+                    'email' => 'Tài khoản đã bị vô hiệu hóa!',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
+
+            $role = Auth::user()->role;
+
+            if ($role == 'manager')
+                return redirect()->route('manager.index');
+
+            if ($role == 'staff')
+                return redirect()->route('staff.index');
+
+            Auth::logout();
         }
+
         return back()->withErrors([
-            'email' => 'Sai thông tin (email, mật khẩu) hoặc bạn là không còn là nhân viên nữa !',
+            'email' => 'Sai email hoặc mật khẩu!',
         ])->onlyInput('email');
     }
     public function logout(Request $request)
