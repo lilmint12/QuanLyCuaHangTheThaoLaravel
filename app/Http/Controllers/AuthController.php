@@ -21,7 +21,8 @@ class AuthController extends Controller
 
             if (!Auth::user()->is_active) {
                 Auth::logout();
-
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
                 return back()->withErrors([
                     'email' => 'Tài khoản đã bị vô hiệu hóa!',
                 ])->onlyInput('email');
@@ -49,6 +50,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+        return redirect()->route('login')->withErrors(['email' => 'Bạn đã đăng xuất. Vui lòng đăng nhập lại.']);
     }
 }

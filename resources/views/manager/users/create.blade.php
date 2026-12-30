@@ -1,3 +1,13 @@
-<div>
-    <!-- Act only according to that maxim whereby you can, at the same time, will that it should become a universal law. - Immanuel Kant -->
-</div>
+@extends('layout')
+
+@section('content')
+    <h3 class="mb-3">Sửa nhân viên</h3>
+
+    <form method="POST" action="{{ route('users.update', $user) }}" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
+        @include('manager.users._form')
+
+        <button class="btn btn-success">Cập nhật</button>
+    </form>
+@endsection

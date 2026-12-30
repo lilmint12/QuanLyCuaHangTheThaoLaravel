@@ -15,6 +15,7 @@ class CheckRole
 
         // Bước 1: Phòng trường hợp quên gắn middleware 'auth' trước 'role'
         if ($user === null) {
+            
             return redirect()->route('login');
         }
 
