@@ -32,9 +32,11 @@ Route::post('/login', [AuthController::class, 'login']); // routing post tại t
 // Route::patch('/products/{id}', ...);// Cập nhật một phần
 // Route::delete('/products/{id}', ...);// Xóa dữ liệu
 // Route::options('/products', ...);   // Kiểm tra phương thức hỗ trợ
+// Mọi request vào các route trong nhóm đều phải qua auth (đã đăng nhập)
+// và CheckRole (tài khoản chưa bị khóa, role là manager hoặc staff).
 Route::middleware(['auth', CheckRole::class.':manager,staff'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');    // khai báo một post thuc hien logout
-    Route::view('/staff', 'staff.index')->name('staff.index');// khai báo view index
+    Route::view('/staff', 'staff.index')->name('staff.index');// mở thẳng view staff/index, không cần controller
     Route::resource('customers', CustomerController::class)->except('show');// ngoai tru show 
     Route::resource('orders', OrderController::class)->only('index', 'create', 'store', 'show');// chi dinh cac chuc nang
     Route::get('/products', [ProductController::class, 'index'])->name('products.index'); //routing co ten products.index lay du lieu get qua phuong thuc index
