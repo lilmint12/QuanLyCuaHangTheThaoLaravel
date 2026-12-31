@@ -48,8 +48,8 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request->session()->invalidate();// xoa session cu 
+        $request->session()->regenerateToken();// tra mot session moi
         return redirect()->route('login')->withErrors(['email' => 'Bạn đã đăng xuất. Vui lòng đăng nhập lại.']);
     }
 }

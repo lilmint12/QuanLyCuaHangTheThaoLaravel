@@ -48,13 +48,10 @@ Route::middleware(['auth', CheckRole::class.':manager,staff'])->group(function (
     Route::middleware(CheckRole::class.':manager')->group(function () {
         Route::get('/manager', [ManagerController::class, 'index'])->name('manager.index');
         Route::resource('users', UserController::class)->except('show');
-
         Route::resource('categories', CategoryController::class)->except('show');
         Route::post('/brands', [CategoryController::class, 'storeBrand'])->name('brands.store');
-
         Route::resource('products', ProductController::class)->except('index', 'show');
         Route::post('/products/{product}/variants', [ProductController::class, 'storeVariant'])->name('variants.store');
-
         Route::get('/stock/create', [StockController::class, 'create'])->name('stock.create');
         Route::post('/stock', [StockController::class, 'store'])->name('stock.store');
     });
