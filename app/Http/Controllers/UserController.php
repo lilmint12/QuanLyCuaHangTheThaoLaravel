@@ -62,7 +62,6 @@ class UserController extends Controller
             'created_at' => now(),
             'updated_at' => now(),
         ]);
-
         return redirect()->route('users.index')->with('success', 'Đã thêm nhân viên');
     }
     public function edit(User $user)
